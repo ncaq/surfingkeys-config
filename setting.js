@@ -516,14 +516,12 @@ function isOembed(value) {
  */
 async function getTwitterEmbed(url) {
   // TwitterのURLやツイートのURLじゃない場合は`undefined`を返します。
-  if (
-    !(
-      (url.hostname === "twitter.com" ||
-        url.hostname === "mobile.twitter.com" ||
-        url.hostname === "x.com") &&
-      /^\/\w+\/status\/\d+/.exec(url.pathname)
-    )
-  ) {
+  if (!(
+    (url.hostname === "twitter.com" ||
+      url.hostname === "mobile.twitter.com" ||
+      url.hostname === "x.com") &&
+    /^\/\w+\/status\/\d+/.exec(url.pathname)
+  )) {
     return undefined;
   }
   const publish = new URL("https://publish.twitter.com/oembed");
